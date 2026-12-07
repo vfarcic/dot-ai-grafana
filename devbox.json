@@ -18,7 +18,7 @@
   ],
   "shell": {
     "init_hook": [
-      "export PATH=\"$HOME/.local/bin:$PATH\"",
+      "case \":$PATH:\" in *\":$HOME/.local/bin:\"*) ;; *) export PATH=\"$HOME/.local/bin:$PATH\" ;; esac",
       "export PATH=\"$PWD/node_modules/.bin:$PATH\"",
       "[ -f .env ] && source .env || true"
     ],
